@@ -1,0 +1,27 @@
+<h2>Quiz Results</h2>
+<p>Your Score: {{ score }}/{{ total }}</p>
+
+<ul>
+    {% for fb in feedback %}
+        <li>{{ fb }}</li>
+    {% endfor %}
+</ul>
+
+<button onclick="goBackToQuiz()">Go Back to Quiz</button>
+<button onclick="goToDashboard()">Go to Dashboard</button>
+
+<script>
+
+    function goBackToQuiz() {
+        let quizPage = sessionStorage.getItem("quizPage"); 
+        if (quizPage) {
+            window.location.href = quizPage; 
+        } else {
+            window.history.back(); 
+        }
+    }
+
+    function goToDashboard() {
+        window.location.href = "dash.html"; 
+    }
+</script>

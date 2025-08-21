@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+</head>
+<body>
+    <h2>Generated Quiz</h2>
+    <form id="quiz-form" method="POST" action="/submit-quiz">
+        {% for item in quiz %}
+            <fieldset>
+                <legend>{{ item.question }}</legend>
+                {% for option in item.options %}
+                    <label>
+                        <input type="radio" name="{{ item.question }}" value="{{ option }}">
+                        {{ option }}
+                    </label><br>
+                {% endfor %}
+            </fieldset>
+            <br>
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+    
+
+    <a href="/tasks.html">Back to Tasks</a>
+    <script>
+        sessionStorage.setItem("quizPage", window.location.href);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner - LearnSmart</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* Same background image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Overlay for better readability */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+      z-index: -1;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding-right: 30px;
+    }
+
+    ul li {
+      display: inline;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      padding: 8px 15px;
+      transition: all 0.3s ease;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    ul li a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 255, 136, 0.5);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 150px auto 50px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 2;
+      animation: float 6s ease-in-out infinite;
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 48px;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 0.5s;
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+    }
+
+    p {
+      font-size: 18px;
+      color: #e0e0e0;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Form Styles */
+    form {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #e0e0e0;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 25px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 2s;
+    }
+
+    input::placeholder, select {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    button {
+      background: linear-gradient(45deg, #00ff88, #00b3ff);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards, pulse 2s ease-in-out infinite;
+      animation-delay: 2.5s;
+      box-shadow: 0 5px 15px rgba(0, 255, 136, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0, 255, 136, 0.7);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Study Icons Animation */
+    .study-icons {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .study-icons div {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: floatIcon 10s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    @keyframes floatIcon {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-1000px) rotate(720deg); }
+    }
+
+    /* Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: 1;
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+      height: 100px;
+    }
+
+    .wave-divider path {
+      fill: rgba(0, 0, 0, 0.7);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Study Icons Animation -->
+  <div class="study-icons">
+    <div style="left: 10%; animation-delay: 0s;">📚</div>
+    <div style="left: 20%; animation-delay: 2s;">✏️</div>
+    <div style="left: 30%; animation-delay: 4s;">📖</div>
+    <div style="left: 40%; animation-delay: 6s;">🎓</div>
+    <div style="left: 50%; animation-delay: 8s;">🧠</div>
+    <div style="left: 60%; animation-delay: 10s;">📝</div>
+    <div style="left: 70%; animation-delay: 12s;">📅</div>
+    <div style="left: 80%; animation-delay: 14s;">📊</div>
+    <div style="left: 90%; animation-delay: 16s;">💡</div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-logo">LearnSmart</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('study_planner') }}">Study Planner</a></li>
+      <li><a href="{{ url_for('tasks') }}">Tasks</a></li>
+      <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('journal') }}">Journal</a></li>
+      <li><a href="{{ url_for('job') }}">Job</a></li>
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>Create Your Study Plan</h1>
+    <form action="/generate_plan" method="POST" enctype="multipart/form-data">
+      <label for="syllabus">Upload Syllabus (PDF):</label>
+      <input type="file" name="syllabus" required>
+      
+      <label for="days">Deadline (in days):</label>
+      <input type="number" name="days" min="1" required>
+      
+      <label for="hours">Daily Study Hours:</label>
+      <input type="number" name="hours" min="1" max="24" required>
+      
+      <button type="submit">Generate Plan</button>
+    </form>
+  </div>
+
+</body>
+</html>

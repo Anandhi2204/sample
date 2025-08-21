@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plan PDF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .schedule {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .day {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Study Plan</h1>
+    <div class="schedule">
+        {% for item in schedule %}
+        <div class="day">
+            <p>{{ item }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
